@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tip Calculator</title>
+  <meta name="description" content="A simple tip calculator that works offline.">
+  <meta name="theme-color" content="#047857">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tip Calc">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Decide before first paint whether to show the splash (once per app launch). -->
+  <script>
+    (function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem('tipcalc:splash') === '1'; } catch (e) {}
+      if (!seen) document.documentElement.classList.add('show-splash');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Splash screen -->
+  <div id="splash" role="presentation" aria-hidden="true">
+    <img class="splash-logo" src="icons/icon.svg" width="120" height="120" alt="">
+    <h1 class="splash-title">Tip Calculator</h1>
+    <p class="splash-tag">Split the bill. Skip the math.</p>
+    <span class="splash-dots"><i></i><i></i><i></i></span>
+  </div>
+
+  <main class="app">
+    <header class="top">
+      <h1>Tip Calculator</h1>
+      <div class="top-actions">
+        <span id="status" class="pill" hidden></span>
+        <button id="install" class="btn-install" type="button" hidden>Install</button>
+      </div>
+    </header>
+
+    <p id="ios-hint" class="hint" hidden>
+      To install on iPhone or iPad: tap the Share button, then <strong>Add to Home Screen</strong>.
+    </p>
+
+    <section class="card" aria-label="Bill details">
+      <div class="field">
+        <label for="bill">Bill amount</label>
+        <div class="money">
+          <span aria-hidden="true">$</span>
+          <input id="bill" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" enterkeyhint="done">
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>Tip</legend>
+        <div class="chips" id="tip-chips">
+          <label class="chip"><input type="radio" name="tip" value="15"><span>15%</span></label>
+          <label class="chip"><input type="radio" name="tip" value="18"><span>18%</span></label>
+          <label class="chip"><input type="radio" name="tip" value="20"><span>20%</span></label>
+          <label class="chip"><input type="radio" name="tip" value="25"><span>25%</span></label>
+          <label class="chip"><input type="radio" name="tip" value="custom"><span>Custom</span></label>
+        </div>
+        <div id="custom-wrap" class="custom" hidden>
+          <label for="custom">Custom tip</label>
+          <div class="money">
+            <input id="custom" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+            <span aria-hidden="true">%</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <span id="people-label" class="label">Split between</span>
+        <div class="stepper" role="group" aria-labelledby="people-label">
+          <button id="minus" type="button" aria-label="Fewer people">&minus;</button>
+          <output id="people" aria-live="polite">1</output>
+          <button id="plus" type="button" aria-label="More people">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="result" aria-label="Results" aria-live="polite" aria-atomic="true">
+      <p id="big-label" class="big-label">Total</p>
+      <p id="big" class="big">$0.00</p>
+      <dl class="rows">
+        <div><dt>Bill</dt><dd id="r-bill">$0.00</dd></div>
+        <div><dt>Tip (<span id="r-pct">18</span>%)</dt><dd id="r-tip">$0.00</dd></div>
+        <div><dt>Total</dt><dd id="r-total">$0.00</dd></div>
+        <div id="row-tip-each" hidden><dt>Tip each</dt><dd id="r-tip-each">$0.00</dd></div>
+      </dl>
+    </section>
+
+    <button id="clear" class="btn-clear" type="button">Clear</button>
+
+    <p class="foot">Works offline once loaded. Nothing leaves your device.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
